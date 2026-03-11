@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | ICE Kenny School of Beauty</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: calc(var(--header-height) + 60px); padding-bottom: 60px; background-color: var(--color-base-light); text-align: center; border-bottom: 1px solid var(--color-border); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; }
+        .news-card { background: var(--color-base); border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; transition: all 0.3s; }
+        .news-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: rgba(216,27,96,0.2); }
+        .news-img { height: 220px; overflow: hidden; }
+        .news-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .news-card:hover .news-img img { transform: scale(1.05); }
+        .news-body { padding: 28px; }
+        .news-tag { display: inline-block; background: rgba(216,27,96,0.1); color: var(--color-primary-pink); padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; }
+        .news-body h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .news-body p { color: var(--color-text-muted); font-size: 0.93rem; line-height: 1.7; }
+        .news-meta { display: flex; align-items: center; gap: 15px; margin-top: 20px; color: var(--color-text-muted); font-size: 0.85rem; }
+        .news-meta i { width: 15px; height: 15px; }
+        .news-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border-radius: 12px; overflow: hidden; }
+        .news-featured .news-img { height: 100%; min-height: 350px; }
+        @media(max-width:768px) { .news-featured { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-wrapper"><img src="assets/images/logo.png" alt="ICE Kenny School of Beauty Logo"></a>
+            <button class="hamburger" aria-label="Toggle Navigation"><i data-lucide="menu"></i></button>
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html">Home</a></div>
+                <div class="nav-item"><a href="about.html">About</a></div>
+                <div class="nav-item"><a href="programs.html">Programs</a></div>
+                <div class="nav-item"><a href="gallery.html">Gallery</a></div>
+                <div class="nav-item"><a href="admissions.html">Admissions</a></div>
+                <div class="nav-item"><a href="news.html" class="active">News</a></div>
+                <div class="nav-item"><a href="contact.html">Contact</a></div>
+                <a href="admissions.html" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <span class="section-subtitle">Stay Updated</span>
+                <h1 class="section-title">News & <span class="text-pink">Events</span></h1>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div class="news-grid">
+                    <!-- Featured Post -->
+                    <div class="news-card news-featured">
+                        <div class="news-img"><img src="assets/images/6thgraduationceremoby.jpg" alt="6th Graduation Ceremony"></div>
+                        <div class="news-body" style="padding: 50px 40px; display:flex; flex-direction:column; justify-content:center; background: var(--color-base-light);">
+                            <span class="news-tag">Graduation</span>
+                            <h3 style="font-size:2rem; margin-bottom: 15px; line-height:1.2;">ICE Kenny Celebrates Its 6th Graduation Ceremony</h3>
+                            <p>On December 5th, 2025, ICE Kenny School of Beauty held its spectacular 6th Graduation Ceremony, celebrating a new cohort of skilled graduates in hairdressing, makeup artistry, barbering, nail technology and more. The event was graced by distinguished guests and was a proud moment for every student, staff member, and family in attendance.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> 5 December, 2025 &nbsp;|&nbsp; <i data-lucide="tag"></i> Graduation</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="news-card">
+                        <div class="news-img"><img src="assets/images/our product hairfood.jpg" alt="Hair Food Product"></div>
+                        <div class="news-body">
+                            <span class="news-tag">Product Launch</span>
+                            <h3>ICE Kenny Unveils Its Own Hair Food Product</h3>
+                            <p>The institution demonstrated remarkable innovation by launching "Hair Food (Dual Formula)", a proprietary blend of natural ingredients crafted to nourish, revitalise, and protect hair from within.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> November, 2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="news-card">
+                        <div class="news-img"><img src="assets/images/From Student to Entrepreneur Viera's Inspiring Testimony at VEE's Beauty World.jpg" alt="Student Success Story"></div>
+                        <div class="news-body">
+                            <span class="news-tag">Success Story</span>
+                            <h3>From Student to Entrepreneur: Viera's Journey</h3>
+                            <p>Former student Viera transformed her passion into a thriving business at VEE's Beauty World. Hear how ICE Kenny gave her the foundational skills and confidence to become a successful beauty entrepreneur.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> October, 2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="news-card">
+                        <div class="news-img"><img src="assets/images/Nakawuka Sylvia's Journey.jpg" alt="Sylvia's Journey"></div>
+                        <div class="news-body">
+                            <span class="news-tag">Sponsorship</span>
+                            <h3>Nakawuka Sylvia: A Dream Transformed Through Sponsorship</h3>
+                            <p>ICE Kenny School of Beauty believes in investing in talent. Read how Sylvia's beauty career dreams were unlocked through a carefully selected sponsorship program at our institution.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> September, 2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="news-card">
+                        <div class="news-img"><img src="assets/images/studytour.jpg" alt="Study Tour"></div>
+                        <div class="news-body">
+                            <span class="news-tag">Events</span>
+                            <h3>ICE Kenny Students Embark on Industry Study Tour</h3>
+                            <p>Students had an eye-opening experience visiting established beauty businesses and salons across the region, gaining real-world context that complements their in-class training.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> August, 2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="news-card">
+                        <div class="news-img"><img src="assets/images/5thgrad2Hajjat Minsa Kabanda. In her capacity as the Chief Gues.jpg" alt="5th Graduation"></div>
+                        <div class="news-body">
+                            <span class="news-tag">Graduation</span>
+                            <h3>Highlights: The 5th Graduation Ceremony</h3>
+                            <p>Hajjat Minsa Kabanda graced the event as Chief Guest, delivering an inspiring address to graduates about the future of beauty and entrepreneurship in Uganda.</p>
+                            <div class="news-meta"><i data-lucide="calendar"></i> December, 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/256704517266" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <img src="assets/images/logo.png" alt="ICE Kenny logo" style="height:50px;margin-bottom:20px;">
+                    <p style="color:#999;font-size:0.95rem;">Empowering talent with practical skills and professionalism since day one.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="news.html">News & Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+256704517266">+256 704 517266</a></li>
+                        <li><a href="tel:+256782653632">+256 782 653632</a></li>
+                        <li><a href="mailto:icekennyschoolofbeauty@gmail.com">Email Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 ICE Kenny School of Beauty. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

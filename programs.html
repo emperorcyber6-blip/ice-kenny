@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs & Courses | ICE Kenny School of Beauty</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .page-header {
+            padding-top: calc(var(--header-height) + 60px);
+            padding-bottom: 60px;
+            background-color: var(--color-base-light);
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="assets/images/logo.png" alt="ICE Kenny School of Beauty Logo">
+            </a>
+            
+            <button class="hamburger" aria-label="Toggle Navigation">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html">Home</a></div>
+                <div class="nav-item"><a href="about.html">About</a></div>
+                <div class="nav-item"><a href="programs.html" class="active">Programs</a></div>
+                <div class="nav-item"><a href="campuses.html">Campuses</a></div>
+                <div class="nav-item"><a href="contact.html">Contact</a></div>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <span class="section-subtitle">What We Offer</span>
+                <h1 class="section-title">Premium Training <span class="text-pink">Programs</span></h1>
+                <p style="color: var(--color-text-muted); max-width: 600px; margin: 10px auto 0;">Comprehensive certificate and diploma courses tailored to make you a master of your craft in the competitive beauty industry.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div class="programs-grid">
+                    <!-- Program 1 -->
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="assets/images/hairstyling.jpg" alt="Hair Dressing">
+                        </div>
+                        <div class="program-content">
+                            <span class="program-type">Certificate & Diploma</span>
+                            <h3 class="program-title">Hair & Beauty</h3>
+                            <ul class="program-list">
+                                <li><i data-lucide="check-circle"></i> Complete Cosmetology</li>
+                                <li><i data-lucide="check-circle"></i> Hair Dressing & Artistry</li>
+                                <li><i data-lucide="check-circle"></i> Makeup Artistry</li>
+                                <li><i data-lucide="check-circle"></i> Bridal Styling</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-outline" style="width: 100%;">Enroll in Program</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Program 2 -->
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="assets/images/makeup.jpg" alt="Makeup and Fashion">
+                        </div>
+                        <div class="program-content">
+                            <span class="program-type">Diploma</span>
+                            <h3 class="program-title">Fashion & Design</h3>
+                            <ul class="program-list">
+                                <li><i data-lucide="check-circle"></i> Fashion Design</li>
+                                <li><i data-lucide="check-circle"></i> Event Decoration</li>
+                                <li><i data-lucide="check-circle"></i> Styling & Coordination</li>
+                                <li><i data-lucide="check-circle"></i> Creative Directing</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-outline" style="width: 100%;">Enroll in Program</a>
+                        </div>
+                    </div>
+
+                    <!-- Program 3 -->
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="assets/images/lesson1.jpg" alt="Short Courses">
+                        </div>
+                        <div class="program-content">
+                            <span class="program-type">Short Courses</span>
+                            <h3 class="program-title">Specialized Skills</h3>
+                            <ul class="program-list">
+                                <li><i data-lucide="check-circle"></i> Barbering Masterclass</li>
+                                <li><i data-lucide="check-circle"></i> Manicure & Pedicure</li>
+                                <li><i data-lucide="check-circle"></i> Massage Therapy & Facials</li>
+                                <li><i data-lucide="check-circle"></i> Computer Studies</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-outline" style="width: 100%;">Enroll in Program</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Showcase Section -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Student <span class="text-pink">Showcase</span></h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <img src="assets/images/bridal hair.jpg" alt="Bridal Hair" style="border-radius: 8px; width: 100%;">
+                    <img src="assets/images/braidal hair1.jpg" alt="Bridal Hair Styling" style="border-radius: 8px; width: 100%;">
+                    <img src="assets/images/hairstyle.jpg" alt="Hairstyle Showcase" style="border-radius: 8px; width: 100%;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <img src="assets/images/logo.png" alt="ICE Kenny logo" style="height: 50px; margin-bottom: 20px;">
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">Empowering talent with practical skills and professionalism since day one. Join the best training institution in East Africa.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="campuses.html">Campuses</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Admissions Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ICE Kenny School of Beauty. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

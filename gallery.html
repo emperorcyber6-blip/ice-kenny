@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | ICE Kenny School of Beauty</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: calc(var(--header-height) + 60px); padding-bottom: 60px; background-color: var(--color-base-light); text-align: center; border-bottom: 1px solid var(--color-border); }
+        .gallery-filter { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn { padding: 10px 22px; border-radius: 30px; border: 1px solid var(--color-border); background: none; cursor: pointer; font-family: var(--font-body); font-size: 0.9rem; color: var(--color-text-muted); transition: all 0.2s; }
+        .filter-btn.active, .filter-btn:hover { background-color: var(--color-primary-pink); border-color: var(--color-primary-pink); color: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(216,27,96,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: #fff; width: 40px; height: 40px; }
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; align-items: center; justify-content: center; }
+        .lightbox.open { display: flex; }
+        .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; color: #fff; cursor: pointer; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: none; color: #fff; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .lightbox-prev { left: 20px; } .lightbox-next { right: 20px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-wrapper"><img src="assets/images/logo.png" alt="ICE Kenny School of Beauty Logo"></a>
+            <button class="hamburger" aria-label="Toggle Navigation"><i data-lucide="menu"></i></button>
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html">Home</a></div>
+                <div class="nav-item"><a href="about.html">About</a></div>
+                <div class="nav-item"><a href="programs.html">Programs</a></div>
+                <div class="nav-item"><a href="gallery.html" class="active">Gallery</a></div>
+                <div class="nav-item"><a href="admissions.html">Admissions</a></div>
+                <div class="nav-item"><a href="news.html">News</a></div>
+                <div class="nav-item"><a href="contact.html">Contact</a></div>
+                <a href="admissions.html" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <span class="section-subtitle">Our Work</span>
+                <h1 class="section-title">The ICE Kenny <span class="text-pink">Gallery</span></h1>
+                <p style="color:var(--color-text-muted); max-width:550px; margin:10px auto 0;">See the talent, passion, and creativity that defines every student at ICE Kenny School of Beauty.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div class="gallery-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="graduates">Graduations</button>
+                    <button class="filter-btn" data-filter="training">Training</button>
+                    <button class="filter-btn" data-filter="styling">Styling</button>
+                    <button class="filter-btn" data-filter="events">Events</button>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item" data-category="graduates" onclick="openLightbox(this)">
+                        <img src="assets/images/6thgraduationceremoby.jpg" alt="6th Graduation Ceremony">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="graduates" onclick="openLightbox(this)">
+                        <img src="assets/images/graduates.jpg" alt="Proud Graduates">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="graduates" onclick="openLightbox(this)">
+                        <img src="assets/images/graduates cutting cake.jpg" alt="Graduates Celebrating">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="graduates" onclick="openLightbox(this)">
+                        <img src="assets/images/graduation.jpg" alt="Graduation Day">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="training" onclick="openLightbox(this)">
+                        <img src="assets/images/lesson.jpg" alt="Classroom Lesson">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="training" onclick="openLightbox(this)">
+                        <img src="assets/images/lesson1.jpg" alt="Practical Training">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="training" onclick="openLightbox(this)">
+                        <img src="assets/images/team work.jpg" alt="Team Collaboration">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="styling" onclick="openLightbox(this)">
+                        <img src="assets/images/hairstyle.jpg" alt="Hairstyle Showcase">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="styling" onclick="openLightbox(this)">
+                        <img src="assets/images/hairstyling.jpg" alt="Hair Styling Session">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="styling" onclick="openLightbox(this)">
+                        <img src="assets/images/bridal hair.jpg" alt="Bridal Hairstyle">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="styling" onclick="openLightbox(this)">
+                        <img src="assets/images/braidal hair1.jpg" alt="Bridal Hair Artistry">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="events" onclick="openLightbox(this)">
+                        <img src="assets/images/studytour.jpg" alt="Study Tour">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="events" onclick="openLightbox(this)">
+                        <img src="assets/images/groupphoto.jpg" alt="Group Photo">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="events" onclick="openLightbox(this)">
+                        <img src="assets/images/group2photo.jpg" alt="Another Group Photo">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                    <div class="gallery-item" data-category="events" onclick="openLightbox(this)">
+                        <img src="assets/images/5thgrad2Hajjat Minsa Kabanda. In her capacity as the Chief Gues.jpg" alt="5th Graduation Event">
+                        <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose"><i data-lucide="x"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i data-lucide="chevron-left"></i></button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/256704517266" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <img src="assets/images/logo.png" alt="ICE Kenny logo" style="height:50px;margin-bottom:20px;">
+                    <p style="color:#999;font-size:0.95rem;">Empowering talent with practical skills and professionalism since day one.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="news.html">News & Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+256704517266">+256 704 517266</a></li>
+                        <li><a href="tel:+256782653632">+256 782 653632</a></li>
+                        <li><a href="mailto:icekennyschoolofbeauty@gmail.com">Email Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 ICE Kenny School of Beauty. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        // Gallery filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                items.forEach(item => {
+                    item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Lightbox
+        let currentIndex = 0;
+        const visibleItems = () => [...items].filter(i => i.style.display !== 'none');
+        function openLightbox(el) {
+            const vi = visibleItems();
+            currentIndex = vi.indexOf(el);
+            document.getElementById('lightboxImg').src = el.querySelector('img').src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+        document.getElementById('lightboxClose').onclick = () => document.getElementById('lightbox').classList.remove('open');
+        document.getElementById('lightboxPrev').onclick = () => {
+            const vi = visibleItems();
+            currentIndex = (currentIndex - 1 + vi.length) % vi.length;
+            document.getElementById('lightboxImg').src = vi[currentIndex].querySelector('img').src;
+        };
+        document.getElementById('lightboxNext').onclick = () => {
+            const vi = visibleItems();
+            currentIndex = (currentIndex + 1) % vi.length;
+            document.getElementById('lightboxImg').src = vi[currentIndex].querySelector('img').src;
+        };
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
